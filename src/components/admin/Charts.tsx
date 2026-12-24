@@ -12,6 +12,9 @@ function niceMax(v: number): number {
   return nice * mag;
 }
 
+const compact = (v: number): string =>
+  v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}K` : String(v);
+
 export function LineChart({
   data,
   height = 220,

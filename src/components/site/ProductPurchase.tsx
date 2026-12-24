@@ -6,7 +6,7 @@ import { useI18n } from '@/lib/i18n';
 import { useShop, type CartItem } from '@/lib/shop';
 import { useSettings } from '@/lib/settings';
 import { formatMoney } from '@/lib/format';
-import { getStockFor, type Product } from '@/lib/catalog';
+import { getStockFor, type Product } from '@/lib/catalog-shared';
 
 export default function ProductPurchase({ product }: { product: Product }) {
   const { t, lang } = useI18n();

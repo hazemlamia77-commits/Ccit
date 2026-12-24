@@ -1,9 +1,8 @@
 import ProductsTable from '@/components/admin/ProductsTable';
 import { requirePage } from '@/lib/auth';
 import { all } from '@/lib/db';
-import { ar, en } from '@/lib/dictionaries';
+import { ar, en, langFromCookie } from '@/lib/dictionaries';
 import { cookies } from 'next/headers';
-import { langFromCookie } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 

@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import PrintButton from '@/components/admin/PrintButton';
+import { langFromCookie } from '@/lib/dictionaries';
 import { notFound } from 'next/navigation';
 import { requirePage } from '@/lib/auth';
 import { all, one } from '@/lib/db';
 import { getSetting } from '@/lib/api';
 import { formatDate, formatMoney } from '@/lib/format';
 import { cookies } from 'next/headers';
-import { langFromCookie } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,9 +58,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           <Link href={`/admin/orders/${order.id}`} className="btn-ghost !py-2.5 text-xs">
             ← {tBack(lang)}
           </Link>
-          <button onClick={() => window.print()} className="btn-deep !py-2.5 text-xs">
-            🖨️ {lang === 'en' ? 'Print' : 'طباعة'}
-          </button>
+          <PrintButton label={lang === 'en' ? 'Print' : 'طباعة'} />
         </div>
 
         {/* invoice sheet */}

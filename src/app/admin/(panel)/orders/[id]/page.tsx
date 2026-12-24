@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import OrderActions from '@/components/admin/OrderActions';
-import { payTone, statusTone } from '@/components/admin/OrdersTable';
+import { payTone, statusTone } from '@/lib/tones';
 import { requirePage } from '@/lib/auth';
 import { all, one } from '@/lib/db';
-import { ar, en } from '@/lib/dictionaries';
+import { ar, en, langFromCookie } from '@/lib/dictionaries';
 import { cookies } from 'next/headers';
-import { langFromCookie } from '@/lib/i18n';
 import { formatDate, formatMoney } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';

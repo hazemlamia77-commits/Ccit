@@ -341,17 +341,21 @@ export function p(v: unknown): Param {
   return String(v);
 }
 
+const plain = <T>(row: unknown): T =>
+  row == null ? (row as T) : ({ ...(row as object) }) as T;
+
 export function all<T = Record<string, unknown>>(sql: string, ...params: unknown[]): T[] {
-  return getDb()
+  const rows = getDb()
     .prepare(sql)
-    .all(...params.map(p)) as unknown as T[];
+    .all(...params.map(p)) as unknown[];
+  return rows.map((r) => plain<T>(r));
 }
 
 export function one<T = Record<string, unknown>>(sql: string, ...params: unknown[]): T | undefined {
   const row = getDb()
     .prepare(sql)
-    .get(...params.map(p));
-  return (row as T | undefined) ?? undefined;
+    .get(...params.map(p)) as unknown;
+  return row == null ? undefined : plain<T>(row);
 }
 
 export function run(sql: string, ...params: unknown[]): { changes: number; lastId: number } {

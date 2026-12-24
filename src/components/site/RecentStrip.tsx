@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { RecentlyViewed } from './HomeSections';
-import type { Product } from '@/lib/catalog';
+import type { Product } from '@/lib/catalog-shared';
 
 /** Reads recently viewed slugs from localStorage and shows matching products. */
 export default function RecentStrip({ products }: { products: Product[] }) {

@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation';
+import { langFromCookie } from '@/lib/dictionaries';
 import Link from 'next/link';
 import ProductPurchase from '@/components/site/ProductPurchase';
 import ProductCard from '@/components/site/ProductCard';
 import RecentStrip from '@/components/site/RecentStrip';
 import { getProductBySlug, getRelatedProducts, listPublishedProducts } from '@/lib/catalog';
 import { cookies } from 'next/headers';
-import { langFromCookie } from '@/lib/i18n';
 import { getSetting } from '@/lib/api';
 import { formatMoney } from '@/lib/format';
 

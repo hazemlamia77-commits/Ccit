@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Reveal from './Reveal';
 import ShowroomParallax from './ShowroomParallax';
 import { useI18n } from '@/lib/i18n';
-import type { Product } from '@/lib/catalog';
+import type { Product } from '@/lib/catalog-shared';
 
 export type CategoryItem = { id: number; slug: string; nameAr: string; nameEn: string; icon: string | null; count: number };
 

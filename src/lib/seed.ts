@@ -74,15 +74,12 @@ export function seed(db: DatabaseSync): void {
     ['مدير المخزون', 'inventory', 'Stock@CCIT2026', 'inventory'],
     ['خدمة العملاء', 'support', 'Support@CCIT2026', 'support'],
   ];
+  const insUser = db.prepare(
+    `INSERT OR IGNORE INTO users (name, username, email, password_hash, role, active)
+     VALUES (?,?,?,?,?,1)`
+  );
   for (const [name, username, pw, role] of users) {
-    ins(db, 'users', {
-      name,
-      username,
-      email: `${username}@ccit-syria.local`,
-      password_hash: hash(pw),
-      role,
-      active: 1,
-    });
+    insUser.run(name, username, `${username}@ccit-syria.local`, hash(pw), role);
   }
 
   /* ------------------------------ categories ------------------------------- */

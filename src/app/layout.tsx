@@ -11,9 +11,8 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import './globals.css';
-import { I18nProvider, langFromCookie } from '@/lib/i18n';
+import { I18nProvider } from '@/lib/i18n';
 import { getSetting } from '@/lib/api';
-import { cookies } from 'next/headers';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = getSetting('business_name_ar', 'CCIT SYRIA');
@@ -42,14 +41,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const store = await cookies();
-  const lang = langFromCookie(store.get('ccit_lang')?.value);
-
+/**
+ * Root layout stays SYNCHRONOUS (no `await cookies()`): awaiting in the root
+ * suspends the whole document stream, which pushes <title>/<meta> out of
+ * <head> into <body> and breaks SEO metadata placement. Arabic-first defaults
+ * are rendered statically; I18nProvider syncs lang/dir from the cookie on
+ * hydration (applyDocLang).
+ */
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <html lang="ar" dir="rtl">
       <body>
-        <I18nProvider initialLang={lang}>{children}</I18nProvider>
+        <I18nProvider initialLang="ar">{children}</I18nProvider>
       </body>
     </html>
   );

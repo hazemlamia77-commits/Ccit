@@ -1569,3 +1569,9 @@ export const en: typeof ar = {
 
 export type Dict = typeof ar;
 export const dictionaries: Record<Lang, Dict> = { ar, en };
+
+
+/** Pure cookie → Lang helper (safe for server AND client modules). */
+export function langFromCookie(v: string | undefined | null): Lang {
+  return v === 'en' ? 'en' : 'ar';
+}

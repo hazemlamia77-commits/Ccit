@@ -14,7 +14,6 @@ import { getAllSettings } from '@/lib/api';
 import { all, one } from '@/lib/db';
 import { listFeaturedProducts, listPublishedProducts } from '@/lib/catalog';
 import { cookies } from 'next/headers';
-import { langFromCookie } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -116,7 +115,7 @@ export default async function HomePage() {
 }
 
 /* small server-side dict helper for section titles */
-import { ar, en } from '@/lib/dictionaries';
+import { ar, en, langFromCookie } from '@/lib/dictionaries';
 function t2(lang: 'ar' | 'en', key: string): string {
   const dict = lang === 'en' ? en : ar;
   let cur: unknown = dict;

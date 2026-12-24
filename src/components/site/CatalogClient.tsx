@@ -7,7 +7,7 @@ import ProductCard from './ProductCard';
 import { useI18n } from '@/lib/i18n';
 import { useShop } from '@/lib/shop';
 import { formatMoney } from '@/lib/format';
-import { getStockFor, type Product } from '@/lib/catalog';
+import { getStockFor, type Product } from '@/lib/catalog-shared';
 
 export type CatOption = { id: number; slug: string; nameAr: string; nameEn: string; icon: string | null };
 

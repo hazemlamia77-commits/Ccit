@@ -4,9 +4,8 @@ import TasksWidget from '@/components/admin/TasksWidget';
 import { BarChart, DonutChart, LineChart } from '@/components/admin/Charts';
 import { requirePage } from '@/lib/auth';
 import { getDashboardStats } from '@/lib/admin-stats';
-import { ar, en } from '@/lib/dictionaries';
+import { ar, en, langFromCookie } from '@/lib/dictionaries';
 import { cookies } from 'next/headers';
-import { langFromCookie } from '@/lib/i18n';
 import { formatMoney } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -80,7 +79,7 @@ export default async function AdminDashboard() {
             <h3 className="text-sm font-extrabold text-ccit-deep">📈 {t.admin.dashboard.dailySales}</h3>
             <span className="text-[10px] font-bold text-black/40">30d</span>
           </div>
-          <LineChart data={s.dailySales} valueFmt={(v) => (v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}K` : String(v))} />
+          <LineChart data={s.dailySales} />
         </div>
         <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-card">
           <h3 className="mb-4 text-sm font-extrabold text-ccit-deep">🧭 {t.admin.dashboard.statusDistribution}</h3>
@@ -99,7 +98,7 @@ export default async function AdminDashboard() {
       <div className="grid gap-5 xl:grid-cols-3">
         <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-card">
           <h3 className="mb-4 text-sm font-extrabold text-ccit-deep">🗓️ {t.admin.dashboard.monthlySales}</h3>
-          <BarChart data={s.monthlySales.map((m) => ({ label: m.label.slice(5), value: m.value }))} valueFmt={(v) => (v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1000 ? `${Math.round(v / 1000)}K` : String(v))} />
+          <BarChart data={s.monthlySales.map((m) => ({ label: m.label.slice(5), value: m.value }))} />
         </div>
         <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-card">
           <h3 className="mb-4 text-sm font-extrabold text-ccit-deep">🏆 {t.admin.dashboard.bestSellers}</h3>

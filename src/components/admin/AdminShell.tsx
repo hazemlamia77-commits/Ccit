@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import Icon from './Icon';
 import { useI18n } from '@/lib/i18n';
-import { can, type Role } from '@/lib/auth';
+import { can, type Role } from '@/lib/permissions';
 
 type NavItem = { href: string; key: string; icon: string; area: string };
 

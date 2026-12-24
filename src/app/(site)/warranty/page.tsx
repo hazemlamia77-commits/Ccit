@@ -1,8 +1,7 @@
 import WarrantyClient from '@/components/site/WarrantyClient';
 import { getSetting } from '@/lib/api';
-import { ar, en } from '@/lib/dictionaries';
+import { ar, en, langFromCookie } from '@/lib/dictionaries';
 import { cookies } from 'next/headers';
-import { langFromCookie } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
 

@@ -3,8 +3,7 @@ import CatalogClient, { type CatOption } from '@/components/site/CatalogClient';
 import { listPublishedProducts } from '@/lib/catalog';
 import { all } from '@/lib/db';
 import { cookies } from 'next/headers';
-import { langFromCookie } from '@/lib/i18n';
-import { ar, en } from '@/lib/dictionaries';
+import { ar, en, langFromCookie } from '@/lib/dictionaries';
 
 export const dynamic = 'force-dynamic';
 
