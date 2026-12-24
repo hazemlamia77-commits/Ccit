@@ -34,6 +34,10 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (product.price === null) {
+      router.push('/contact');
+      return;
+    }
     const payload: Omit<CartItem, 'qty'> = {
       productId: product.id,
       slug: product.slug,
