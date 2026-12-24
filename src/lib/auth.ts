@@ -1,4 +1,5 @@
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import bcrypt from 'bcryptjs';
 import { randomBytes } from 'node:crypto';
 import { all, logActivity, one, run } from './db';
@@ -189,4 +190,12 @@ export function listUsers(): SessionUser[] {
   return all<SessionUser>(
     'SELECT id, name, username, email, phone, role, active FROM users ORDER BY id'
   );
+}
+
+/** Server-component page guard: auth + role area, redirects appropriately. */
+export async function requirePage(area: Area): Promise<SessionUser> {
+  const user = await getSessionUser();
+  if (!user) redirect('/admin/login');
+  if (!can(user.role, area)) redirect('/admin?denied=1');
+  return user;
 }

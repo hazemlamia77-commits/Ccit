@@ -14,9 +14,11 @@ export async function generateMetadata({
   searchParams: Promise<{ category?: string; q?: string }>;
 }) {
   const sp = await searchParams;
-  const t = (key: keyof typeof ar.meta) => (langFromCookie((await cookies()).get('ccit_lang')?.value) === 'en' ? en.meta[key] : ar.meta[key]);
-  const title = sp.category ? `${sp.category} — ${t('productsTitle')}` : t('productsTitle');
-  return { title, description: ar.meta.homeDesc };
+  const store = await cookies();
+  const lang = langFromCookie(store.get('ccit_lang')?.value);
+  const base = lang === 'en' ? en.meta.productsTitle : ar.meta.productsTitle;
+  const title = sp.category ? `${sp.category} — ${base}` : base;
+  return { title, description: lang === 'en' ? en.meta.homeDesc : ar.meta.homeDesc };
 }
 
 export default async function ProductsPage({
