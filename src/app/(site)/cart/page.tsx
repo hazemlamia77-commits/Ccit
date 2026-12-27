@@ -1,0 +1,26 @@
+import CartView from '@/components/site/CartView';
+import { ar, en, langFromCookie } from '@/lib/dictionaries';
+import { cookies } from 'next/headers';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata() {
+  const lang = langFromCookie((await cookies()).get('ccit_lang')?.value);
+  return { title: lang === 'en' ? en.meta.cartTitle : ar.meta.cartTitle };
+}
+
+export default function CartPage() {
+  return (
+    <div className="bg-ccit-soft/50">
+      <div className="bg-ccit-deep py-12 text-white">
+        <div className="container-x">
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{ar.cart.title}</h1>
+          <p className="mt-2 text-sm text-white/60">{ar.cart.emptyHint}</p>
+        </div>
+      </div>
+      <div className="container-x py-10">
+        <CartView />
+      </div>
+    </div>
+  );
+}
